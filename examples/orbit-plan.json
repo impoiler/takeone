@@ -1,0 +1,18 @@
+{
+  "name": "orbit-projects",
+  "url": "./app/index.html",
+  "style": { "background": "aurora", "displayUrl": "app.orbit.dev/projects" },
+  "steps": [
+    { "action": "wait", "ms": 600 },
+    { "action": "click", "target": { "role": "button", "name": "New project" } },
+    { "action": "type", "target": { "placeholder": "Project name" }, "text": "Launch campaign" },
+    { "action": "click", "target": { "role": "button", "name": "Create project" } },
+    { "action": "type", "target": { "label": "Add a task to Launch campaign" }, "text": "Write announcement post", "submit": true },
+    { "action": "type", "target": { "label": "Add a task to Launch campaign" }, "text": "Record demo video", "submit": true },
+    { "action": "highlight", "target": { "text": "Launch campaign", "exact": true }, "hold": 1600 },
+    { "action": "chapter", "title": "Analytics" },
+    { "action": "click", "target": { "text": "Analytics", "exact": true }, "zoom": false },
+    { "action": "wait", "ms": 1500 },
+    { "action": "focus", "target": "#bars", "hold": 1800 }
+  ]
+}

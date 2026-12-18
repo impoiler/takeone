@@ -1,0 +1,35 @@
+{
+  "name": "takeone",
+  "version": "0.4.0",
+  "description": "MCP server that turns an agent-written plan into a polished product video, plus screenshots and browser-testing tools",
+  "type": "module",
+  "bin": {
+    "takeone": "src/cli.mjs"
+  },
+  "scripts": {
+    "mcp": "node src/server.mjs",
+    "mcp:http": "node src/http.mjs",
+    "demo": "node src/cli.mjs create examples/orbit-plan.json",
+    "smoke": "node scripts/smoke.mjs",
+    "test:dev": "node scripts/test-dev.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "playwright",
+    "screen-recording",
+    "demo-video",
+    "screenshots",
+    "browser-testing"
+  ],
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@napi-rs/canvas": "^1.1.1",
+    "playwright": "^1.63.0",
+    "zod": "^4.6.7"
+  }
+}

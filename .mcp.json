@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "takeone": {
+      "command": "node",
+      "args": ["src/server.mjs"]
+    }
+  }
+}

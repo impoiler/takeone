@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<body style="font-family: sans-serif">
+  <h1>Test app</h1>
+  <p id="tz"></p>
+  <p id="lang"></p>
+  <p id="now"></p>
+  <button id="err" onclick="console.error('boom from button'); fetch('/missing')">Break things</button>
+  <button id="fail" onclick="fetch('/api/fail')">Server error</button>
+  <button onclick="document.getElementById('c').textContent = confirm('Sure?') ? 'yes' : 'no'">Confirm</button><span id="c"></span>
+  <input id="name" placeholder="Name">
+  <input type="file" id="f" hidden onchange="document.getElementById('fn').textContent = this.files[0].name"><span id="fn"></span>
+  <ul id="items"><li>a</li><li>b</li><li>c</li></ul>
+  <button onclick="setTimeout(() => { throw new Error('async kaboom') }, 10)">Throw</button>
+  <iframe srcdoc="<button onclick=&quot;this.textContent = 'clicked'&quot;>Inner</button>"></iframe>
+  <div>
+    <button id="ws" onclick="openWs()">WebSocket</button>
+    <button id="sse" onclick="new EventSource('/sse')">EventSource</button>
+    <button id="stream-ok" onclick="readStream('/stream-ok')">Stream ok</button>
+    <button id="stream-broken" onclick="readStream('/stream-broken')">Stream broken</button>
+    <button id="stream-error" onclick="readStream('/stream-error')">Stream error</button>
+    <button id="stream-stall" onclick="readStream('/stream-stall')">Stream stall</button>
+  </div>
+  <script>
+    document.getElementById('tz').textContent = 'tz:' + Intl.DateTimeFormat().resolvedOptions().timeZone;
+    document.getElementById('lang').textContent = 'lang:' + navigator.language;
+    document.getElementById('now').textContent = 'now:' + new Date().toISOString().slice(0, 10);
+    localStorage.setItem('token', 'abc123');
+    document.cookie = 'sid=xyz; path=/';
+    function openWs() {
+      const ws = new WebSocket(`ws://${location.host}/ws`);
+      ws.onopen = () => ws.send('hi server');
+    }
+    async function readStream(url) {
+      try {
+        const reader = (await fetch(url)).body.getReader();
+        while (!(await reader.read()).done) {}
+      } catch (e) {
+        console.log('stream ended early', e.message);
+      }
+    }
+  </script>
+</body>
+</html>
